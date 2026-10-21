@@ -126,13 +126,8 @@ html, body { overscroll-behavior-y: none; }
   scroll-snap-type:x mandatory;scroll-padding-left:var(--layout-media-margin);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
 .category-photos--strip::-webkit-scrollbar{display:none;}
 .category-photos--strip .category-photo__dim{display:none;} /* no dimming of the other photos on phones */
-.category-photos--strip .category-photo{flex:none;width:min(320px,calc(100vw - 70px));scroll-snap-align:start;}
+.category-photos--strip .category-photo{flex:none;width:min(343px,calc(100vw - 47px));scroll-snap-align:start;}
 
-/* Phones: trim the "View all galleries" button's side padding (and its underline to match) so the "session types" heading beside it stays on one line. */
-@media (max-width:680px){
-  .category-photos__all{padding-left:var(--space-8);padding-right:var(--space-8);}
-  .category-photos__all::after{left:var(--space-8);right:var(--space-8);}
-}
 
 /* Phones: the intro's buttons stack, Learn more keeps its default padding so its label lines up with the See the work label. */
 @media (max-width:680px){
@@ -145,3 +140,9 @@ html, body { overscroll-behavior-y: none; }
 /* Phone hero bars: the current bar's fill slides in and out in step with the photo slide (easeInOutSine, same 600ms). */
 .hero-bar-fill{transition:transform .6s cubic-bezier(.37,0,.63,1);}
 @media (prefers-reduced-motion: reduce){ .hero-bar-fill{transition:none;} }
+
+/* Phones: the footer stacks, with the name in the logo typeface (Figma "Footer"). */
+@media (max-width:680px){
+  .footer-inner{flex-direction:column;align-items:flex-start !important;}
+  .footer-name{font-family:var(--font-serif);font-weight:400;font-size:1.375rem;line-height:1.1;letter-spacing:0;text-transform:none;}
+}
