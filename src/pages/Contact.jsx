@@ -5,7 +5,8 @@ import { inboxEmail } from '../config';
 import Button from '../components/Button';
 
 export default function Contact() {
-  const { go, contact } = useContext(AppContext);
+  const { go, contact, width } = useContext(AppContext);
+  const phone = width <= 680;
   const navInvest = () => go('pricing');
   const {
     isRealSent, isHandoff, notSent, hasErrors, hasSendError, isSending,
@@ -13,12 +14,14 @@ export default function Contact() {
     onSendAnother, onCopyEmail, onSubmit, onBotcheck,
     onNameChange, onEmailChange, onSessionTypeChange, onDateChange, onMessageChange,
   } = contact;
+  // Phones: the field text sits on a 1.5 line, which makes a one-line field 45px tall (Figma).
+  const lh = (width <= 680) ? 'line-height:1.5;' : '';
   const fieldStyle = {
-    name: css(contact.fieldStyle.name), email: css(contact.fieldStyle.email),
-    sessionType: css(contact.fieldStyle.sessionType), date: css(contact.fieldStyle.date),
+    name: css(contact.fieldStyle.name + lh), email: css(contact.fieldStyle.email + lh),
+    sessionType: css(contact.fieldStyle.sessionType + lh), date: css(contact.fieldStyle.date + lh),
   };
   return (
-    <main id="main" style={css(`max-width:620px;margin:0 auto;padding:clamp(64px,9vw,108px) var(--layout-page-margin) clamp(80px,11vw,120px);`)}>
+    <main id="main" style={css(`max-width:620px;margin:0 auto;padding:${phone ? 'var(--space-32)' : 'clamp(64px,9vw,108px)'} var(--layout-page-margin) ${phone ? 'var(--space-64)' : 'clamp(80px,11vw,120px)'};`)}>
       <h1 className="t-h1" style={css(`margin:0 0 clamp(40px,5vw,56px);`)}>Let's talk.</h1>
 
       {isRealSent && (<>
@@ -42,7 +45,7 @@ export default function Contact() {
       </>)}
 
       {notSent && (<>
-      <p className="t-body" style={css(`margin:0 0 clamp(28px,3.5vw,38px);color:var(--color-text-secondary);`)}>Sessions start at $650. For more information, visit the <button onClick={navInvest} style={css(`background:none;border:none;padding:0;margin:0;font:inherit;color:var(--color-text-secondary);text-decoration:underline;cursor:pointer;`)} type="button">pricing page</button>.<br /><br />I typically reply to inquiries within three business days.</p>
+      <p className="t-body" style={css(`margin:0 0 ${phone ? 'var(--space-40)' : 'clamp(28px,3.5vw,38px)'};color:var(--color-text-secondary);`)}>Sessions start at $650. For more information, visit the <button onClick={navInvest} style={css(`background:none;border:none;padding:0;margin:0;font:inherit;color:var(--color-text-secondary);text-decoration:underline;cursor:pointer;`)} type="button">pricing page</button>.<br /><br />I typically reply to inquiries within three business days.</p>
       <form onSubmit={onSubmit} noValidate={true} style={css(`display:flex;flex-direction:column;gap:clamp(24px,3vw,32px);`)}>
         <input type="checkbox" name="botcheck" tabIndex="-1" autoComplete="off" aria-hidden="true" onChange={onBotcheck} style={css(`position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;`)} />
         {hasErrors && (<>
@@ -90,21 +93,30 @@ export default function Contact() {
           <textarea rows="8" value={formValues.message} onChange={onMessageChange} required={true} aria-required="true" aria-invalid={invalid.message} aria-describedby="err-message" style={css(fieldTextareaStyle + ' width: 100%; min-height: 300px;')}></textarea>
           {formErrors.message && (<><span id="err-message" className="t-small" style={css(`color:var(--color-feedback-error);`)}>Let me know a bit about what you're looking for.</span></>)}
         </label>
-        <div style={css(`margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;`)}>
+        <div style={css(`margin-top:${phone ? '0' : '8px'};display:flex;flex-wrap:wrap;align-items:center;gap:20px;`)}>
           <Button variant="primary" type="submit" disabled={isSending}>{submitLabel}</Button>
         </div>
       </form>
 
+      {phone ? (
+      <div style={css(`margin:var(--space-40) 0 0;padding:var(--space-32) 0;display:flex;flex-direction:column;gap:var(--space-16);`)}>
+        <p className="t-quote-md">“OMG, I am obsessed with every single photo. These are so stunning and dreamy.”</p>
+        <p className="t-caption" style={css(`text-align:right;color:var(--color-text-tertiary);`)}>— <strong style={css(`font-weight:600;color:var(--color-text-primary);`)}>Mana &amp; Chris</strong> | maternity session</p>
+      </div>
+      ) : (
       <div style={css(`margin:clamp(48px,6vw,64px) 0 0;text-align:center;`)}>
         <p className="t-quote-md">“OMG, I am obsessed with every single photo. These are so stunning and dreamy.”</p>
         <p className="t-label" style={css(`margin:20px 0 0;color:var(--color-text-tertiary);`)}>— MANA &amp; CHRIS, MATERNITY SESSION</p>
       </div>
+      )}
       </>)}
 
-      <div style={css(`margin-top:clamp(56px,7vw,80px);padding-top:clamp(32px,4vw,40px);border-top:1px solid var(--color-border-default);`)}>
+      <div style={css(phone ? `margin-top:var(--space-40);` : `margin-top:clamp(56px,7vw,80px);padding-top:clamp(32px,4vw,40px);border-top:1px solid var(--color-border-default);`)}>
+        {!phone && (<>
         <p className="t-body" style={css(`color:var(--color-text-secondary);`)}>Based in and shooting throughout San Diego County.</p>
         <p className="t-body" style={css(`margin:var(--space-4) 0 0;color:var(--color-text-secondary);`)}>Available for travel inquiries outside San Diego.</p>
-        <p className="t-label" style={css(`margin:20px 0 0;color:var(--color-text-tertiary);`)}>Email&nbsp;&nbsp;<a href={inboxMailto} target="_blank" rel="noopener" style={css(`color:var(--color-text-tertiary);text-decoration:underline;text-underline-offset:3px;text-transform:none;letter-spacing:0;`)}>{inboxEmail}</a></p>
+        </>)}
+        <p className="t-label" style={css(`margin:${phone ? '0' : '20px'} 0 0;color:var(--color-text-tertiary);`)}>Email&nbsp;&nbsp;<a href={inboxMailto} target="_blank" rel="noopener" style={css(`color:var(--color-text-tertiary);text-decoration:underline;text-underline-offset:3px;${phone ? '' : 'text-transform:none;letter-spacing:0;'}overflow-wrap:anywhere;`)}>{inboxEmail}</a></p>
         <p className="t-label" style={css(`margin:8px 0 0;color:var(--color-text-tertiary);`)}>Instagram&nbsp;&nbsp;<a href="https://www.instagram.com/hannahfphoto/" target="_blank" rel="noopener noreferrer" style={css(`color:var(--color-text-tertiary);text-decoration:underline;text-underline-offset:3px;`)}>@hannahfphoto</a></p>
       </div>
     </main>
