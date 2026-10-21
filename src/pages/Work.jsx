@@ -1,9 +1,9 @@
-import { Fragment, useContext } from 'react';
+import { Fragment, useContext, useEffect } from 'react';
 import { AppContext } from '../hooks/useApp';
 import { css } from '../lib/css';
 import { layoutFor } from '../lib/layout';
 import { packPhotos } from '../lib/packPhotos';
-import { allSessions, catLabels, catNotes, savedOrder, sessionQuotes } from '../data/sessions';
+import { allSessions, catLabels, catNotes, phoneOrder, savedOrder, sessionQuotes, sessionTypes } from '../data/sessions';
 import { batchSize } from '../config';
 import { cloudinarySrcSet, COVER_WIDTHS, COVER_SIZES_GRID, COVER_SIZES_MORE } from '../lib/cloudinary';
 import { sessionPhotoTile, skeletonTile } from '../components/PhotoTiles';
@@ -24,6 +24,13 @@ export default function Work() {
   } = useContext(AppContext);
   const { galleryCols, sessionGridCols, sessionGridStyle } = layoutFor(width);
   const navInvest = () => go('pricing');
+  const phone = width <= 680;
+  // Phones: the page is one swipe row per category; a link that arrives with a category scrolls its row into view.
+  useEffect(() => {
+    if (!phone || session || cat === 'everything') return;
+    const el = document.getElementById(`work-${cat}`);
+    if (el) el.scrollIntoView({ block: 'start' });
+  }, [phone, session, cat]);
   const closeSession = () => closeSessionAction();
 
   const tabStyle = (active) => {
@@ -95,7 +102,7 @@ export default function Work() {
   const sessionCatLabel = activeSession ? catLabels[activeSession.cat] : '';
 
   return (
-    <main id="main" style={css(`max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,92px) var(--layout-page-margin) 0;`)}>
+    <main id="main" style={css(`max-width:1180px;margin:0 auto;padding:${phone && !isSessionView ? 'var(--space-32)' : 'clamp(56px,8vw,92px)'} var(--layout-page-margin) ${phone && !isSessionView ? 'var(--space-32)' : '0'};`)}>
 
       {isSessionView && (<>
         <button className="t-label" onClick={closeSession} type="button" style={css(`background:none;border:none;cursor:pointer;padding:0;margin-bottom:clamp(30px,4vw,44px);color:var(--color-text-tertiary);`)}>← Back to {backLabel}</button>
@@ -139,7 +146,44 @@ export default function Work() {
         </div>
       </>)}
 
-      {!isSessionView && (<>
+      {!isSessionView && phone && (<>
+        <h1 style={css(`position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;`)}>San Diego Portfolio — Couples, Individual, Engagement, Proposal, Maternity, Family &amp; Newborn Photography</h1>
+        <p className="t-h1" aria-hidden="true">Work</p>
+        <div style={css(`display:flex;flex-direction:column;gap:var(--space-48);margin-top:var(--space-40);`)}>
+          {['families', 'maternity', 'couples'].map((c) => (
+            <section key={c} id={`work-${c}`} aria-labelledby={`work-${c}-heading`} style={css(`display:flex;flex-direction:column;gap:var(--space-12);scroll-margin-top:72px;`)}>
+              <div style={css(`display:flex;align-items:center;gap:var(--space-8);`)}>
+                <span aria-hidden="true" style={css(`width:6px;height:6px;border-radius:50%;background:var(--color-text-primary);flex:none;`)}></span>
+                <h2 id={`work-${c}-heading`} className="t-eyebrow" style={css(`line-height:1;`)}>{catLabels[c]}</h2>
+              </div>
+              <div className="category-photos category-photos--strip">
+                {phoneOrder.map((id) => allSessions.find((x) => x.id === id)).filter((s) => s && s.cat === c).map((s) => {
+                  const cover = encodeURI(s.cover);
+                  return (
+                    <button key={s.id} className="category-photo" type="button" onClick={() => openSession(s)}
+                      style={css(`display:block;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;`)}>
+                      <span style={css(`position:relative;display:block;width:100%;aspect-ratio:343 / 400;overflow:hidden;background:var(--color-bg-surface);`)}>
+                        <img src={cover} srcSet={cloudinarySrcSet(cover, COVER_WIDTHS)} sizes="88vw" alt={`${s.title} — cover photo`} loading="lazy" draggable="false"
+                          style={css(`position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;`)} />
+                      </span>
+                      <span style={css(`display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-8);`)}>
+                        <span className="t-small">{s.title}</span>
+                        <span className="t-caption" style={css(`color:var(--color-text-tertiary);`)}>{sessionTypes[s.id]}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+        <div style={css(`display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-16);padding:var(--space-24) 0;margin-top:var(--space-40);`)}>
+          <p className="t-h3" style={css(`color:var(--color-text-secondary);`)}>Like what you see?</p>
+          <Button variant="primary" onClick={navInvest}>View pricing →</Button>
+        </div>
+      </>)}
+
+      {!isSessionView && !phone && (<>
         <h1 style={css(`position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;`)}>San Diego Portfolio — Couples, Individual, Engagement, Proposal, Maternity, Family &amp; Newborn Photography</h1>
         <div style={tabRowStyle}>
           <button className="t-label" onClick={catEverything} aria-pressed={isCatEverything} style={tabEverything}>Everything</button>

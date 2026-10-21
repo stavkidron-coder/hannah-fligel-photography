@@ -8,7 +8,7 @@ import Button from '../components/Button';
 const tiers = [
   {
     title: 'Families', price: '$750',
-    img: '/images/families/madison-tanya-hunter/Madison_Tanya_Hunter_2025-08_381.jpg', alt: 'Madison + Tanya – Family Session',
+    img: '/images/families/madison-tanya-hunter/Madison_Tanya_Hunter_2025-08_381.jpg', alt: 'Madison & Tanya – Family Session',
     lines: ['Includes newborns.', '1 to 1.5 hours, anywhere in San Diego County.'],
   },
   {
