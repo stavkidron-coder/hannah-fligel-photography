@@ -198,7 +198,7 @@ export default function Work() {
               <div style={css(`border-radius:var(--radius-none);overflow:hidden;background:var(--color-bg-surface);aspect-ratio:4 / 5;`)}><img src={s.cover} srcSet={cloudinarySrcSet(s.cover, COVER_WIDTHS)} sizes={cloudinarySrcSet(s.cover, COVER_WIDTHS) ? COVER_SIZES_GRID : undefined} alt={s.alt} loading="lazy" style={css(`display:block;width:100%;height:100%;object-fit:cover;`)} /></div>
               <div>
                 <p className="t-body">{s.title}</p>
-                <p className="t-caption" style={css(`color:var(--color-text-tertiary);`)}>{s.catLabel.toLowerCase()}</p>
+                <p className="t-small" style={css(`color:var(--color-text-tertiary);`)}>{s.catLabel.toLowerCase()}</p>
               </div>
             </button>
           </Fragment>))}

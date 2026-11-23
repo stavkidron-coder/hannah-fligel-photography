@@ -38,9 +38,9 @@ export default function CategoryPhotos() {
               style={css(`position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-none);`)} />
             <span aria-hidden="true" className="category-photo__dim"></span>
             </span>
-            <span aria-hidden="true" style={css(`display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-8);`)}>
-              <span className={phone ? 't-small' : 't-label'}>{phone ? c.phoneLabel : c.label}</span>
-              <span className={phone ? 't-caption' : 't-eyebrow'} style={css(`display:flex;flex-wrap:wrap;gap:var(--space-4);color:var(--color-text-tertiary);`)}>
+            <span aria-hidden="true" style={css(`display:flex;flex-direction:column;gap:${phone ? 'var(--space-4)' : '0'};margin-top:var(--space-8);`)}>
+              <span className={phone ? 't-small' : 't-body'}>{c.phoneLabel}</span>
+              <span className={phone ? 't-caption' : 't-small'} style={css(`display:flex;flex-wrap:wrap;gap:var(--space-4);color:var(--color-text-tertiary);`)}>
                 {c.types.map((t, i) => <span key={t}>{i > 0 && <span style={css(`margin-right:var(--space-4);`)}>•</span>}{t}</span>)}
               </span>
             </span>
