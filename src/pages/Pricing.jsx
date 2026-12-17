@@ -31,7 +31,7 @@ export default function Pricing() {
   const secondary = css(`color:var(--color-text-secondary);text-wrap:pretty;`);
 
   // Phones (Figma "Pricing – Mobile"): left-aligned, one tier after another with the price beside its session types,
-  // then the included list (each item under a dot), the button and the quote.
+  // then the included list, the button and the quote.
   if (width <= 680) {
     const included = [
       'All sessions include a fully edited, curated online gallery of every image worth keeping.',
@@ -65,8 +65,7 @@ export default function Pricing() {
 
         <ul style={css(`list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;`)}>
           {included.map((text, i) => (
-            <li key={text} style={css(`display:flex;flex-direction:column;gap:var(--space-8);`)}>
-              <span aria-hidden="true" style={css(`width:6px;height:6px;border-radius:50%;background:var(--color-text-primary);flex:none;`)}></span>
+            <li key={text}>
               <span className="t-body" style={css(`color:${i === included.length - 1 ? 'var(--color-text-tertiary)' : 'var(--color-text-secondary)'};`)}>{text}</span>
             </li>
           ))}
