@@ -25,7 +25,7 @@ export default function Home() {
       new URLSearchParams(window.location.search).get('hero') === 'slides' ? <HeroCarousel /> : <HeroDrift />
       )}
 
-      <section aria-label="Introduction" style={css(`padding:${isDesktop ? 'var(--layout-section-y)' : 'var(--space-64) var(--layout-page-margin) var(--space-64)'};${isDesktop ? '' : 'padding-top:var(--space-32);'}display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-40);`)}>
+      <section aria-label="Introduction" style={css(`padding:${isDesktop ? 'var(--layout-section-y)' : 'var(--space-64) var(--layout-page-margin) var(--space-64)'};${isDesktop ? '' : 'padding-top:var(--space-48);'}display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-40);`)}>
         {isDesktop
           ? <p className="t-h2" style={css(`max-width:960px;`)}>I believe a photograph isn’t about the pose.<br />It’s about being yourself, and having a story to look back on.</p>
           : <p className="t-h2">Warm, editorial storytelling for couples, families &amp; individuals</p>}
